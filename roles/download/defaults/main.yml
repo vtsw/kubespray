@@ -51,7 +51,7 @@ image_arch: "{{host_architecture | default('amd64')}}"
 # Versions
 kubeadm_version: "{{ kube_version }}"
 etcd_version: v3.4.13
-crun_version: 0.19
+crun_version: 0.21
 kata_containers_version: 2.1.0
 gvisor_version: 20210518.0
 
@@ -82,7 +82,7 @@ flannel_version: "v0.14.0"
 cni_version: "v0.9.1"
 weave_version: 2.8.1
 pod_infra_version: "3.3"
-cilium_version: "v1.8.9"
+cilium_version: "v1.9.9"
 kube_ovn_version: "v1.7.0"
 kube_router_version: "v1.3.0"
 multus_version: "v3.7.2"
@@ -411,18 +411,22 @@ cni_binary_checksums:
   amd64: 962100bbc4baeaaa5748cdbfce941f756b1531c2eadb290129401498bfac21e7
 calicoctl_binary_checksums:
   arm:
+    v3.20.0: 0
     v3.19.1: 0
     v3.18.4: 0
     v3.17.4: 0
   amd64:
+    v3.20.0: 5a1462e3d9c5bc3142b14788b5be427fae962863397a0176241afad02308f1a2
     v3.19.1: e50980e9ceb6e3d37751cba2d871d76264c702c205824ae53584c97e2ad726fc
     v3.18.4: 6ae74a5b9478476c957d4ed4a07ce059521b0c1492aba45f7d59214adc9b547a
     v3.17.4: dbd6e9d548577a8d940f353ac28100b6dc7471ccf099e6194fce733a153dfe45
   arm64:
+    v3.20.0: 9594125583723c9c631659ebfa00d76f66084a36af87eb08a388c1e614cfd741
     v3.19.1: 0bc3cb144deae5536065f48267ad80a340b917b9304bb20ef3ef64ef323372c0
     v3.18.4: 0dd24c2c561f4ea48134143464dc9fa6a5fd9917b7a00b5e2da12baa98a83b6b
     v3.17.4: 84595b2d154f65e64c1b7ce5cdb678400d4c1e1023dc1910b59b9aa2878d5b5b
 calico_crds_archive_checksums:
+  v3.20.0: e85db5eb747c6647bdc7bbf09ed2a0fcfe7db86a5ce8b8bb8a9fba054ffb8b46
   v3.19.1: 2a1b3f8933c9045d46f4c433224500ee67092844dee212e45482ea927694f0b3
   v3.18.4: 047a62e7653d4a2d13931123867b14d3292e4ab5c307cd8750a0160d767801e3
   v3.17.4: 92b9d37dcebe382a8e43d4384cfcceb5c9bc22459a2f8cdd89ab7c41b09a7532
@@ -445,11 +449,19 @@ crun_checksums:
     0.17: af99d543a41c5ef441e9e653b60392e8d6988a56762819a6959031e3154e94c1
     0.18: e94578c013eae98b0a50477f6bc77963a7c85145bf280da39f9855d69d9cab53
     0.19: 01331478858af57ff45ef7d980f9c5a45e387833591c2345a7e8f7125dfbd833
+    0.19.1: 93deafc62a7eda52b0dddd4da4fca9c9b5ac30c8a18920fdf268bd368039b40c
+    0.20: a33616f299de8101e834105af984eec80e7c264f57aebc17e2a2077296ab04f9
+    0.20.1: 9fac3040c95adbeced9110ceb79fd49556dd5027e39f98473c3c3e1f7edf5d16
+    0.21: b96cbdf549b69d20ce5dc81c300a138e5c1fd3d11555674043143ace8303c9a7
   arm64:
     0.16: 0
     0.17: 0
     0.18: e580157bc8f87114a2f1d8ac28f8a7c4a588dfa21969fc99f78919cb9bf3ed0a
     0.19: 0471944e093dd3340a6807e55702959aaafabe1597ed7ea0ef512abb6f27914b
+    0.19.1: fe89e11c1b822932aae425983453539147d6d14ae66561662b8cc8c626c3f02d
+    0.20: d71fbb32cb3e7efcf6f9e3431d4c64c0c3b938468128b06babd354ff86180602
+    0.20.1: bcbb1ad85cbd953c9c2eb8d8651fee2bbc949516c4c6ac4fd03a9dffc7d2ff53
+    0.21: 7207d328978ee478be6dcf673ada0674305a624f57ee7ae1660c688751feb725
 
 kata_containers_binary_checksums:
   arm:
@@ -591,7 +603,7 @@ registry_image_repo: "{{ docker_image_repo }}/library/registry"
 registry_image_tag: "2.7.1"
 registry_proxy_image_repo: "{{ kube_image_repo }}/kube-registry-proxy"
 registry_proxy_image_tag: "0.4"
-metrics_server_version: "v0.4.2"
+metrics_server_version: "v0.5.0"
 metrics_server_image_repo: "{{ kube_image_repo }}/metrics-server/metrics-server"
 metrics_server_image_tag: "{{ metrics_server_version }}"
 local_volume_provisioner_image_repo: "{{ quay_image_repo }}/external_storage/local-volume-provisioner"

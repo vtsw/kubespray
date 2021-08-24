@@ -38,9 +38,6 @@ all:
         ansible_user: haruband
         ansible_become: yes
         ansible_sudo_pass: kk3249
-        metallb_ip_range:
-          - "172.26.50.240-172.26.50.241"
-        metallb_protocol: "layer2"
     etcd:
       hosts:
         node1:

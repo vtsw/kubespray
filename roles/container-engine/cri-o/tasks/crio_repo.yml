@@ -23,10 +23,9 @@
 - name: CRI-O kubic repo name for debian os family
   set_fact:
     crio_kubic_debian_repo_name: "{{ ((ansible_distribution == 'Ubuntu') | ternary('x','')) ~ ansible_distribution ~ '_' ~ ansible_distribution_version }}"
-    # crio_kubic_debian_repo_name: "{{((ansible_distribution == 'Ubuntu') | ternary('x','')) ~ ansible_distribution ~ '_' ~ '21.04' }}"
   when: ansible_os_family == "Debian"
 
-- name: Add CRI-O kubic apt repo key [modified_20210818]
+- name: Add CRI-O kubic apt repo key
   apt_key:
     url: "https://{{ crio_download_base }}/{{ crio_kubic_debian_repo_name }}/Release.key"
     state: present
@@ -37,14 +36,14 @@
   delay: "{{ retry_stagger | d(3) }}"
   environment: "{{ proxy_env }}"
 
-- name: Add CRI-O kubic apt repo [modified_20210818]
+- name: Add CRI-O kubic apt repo
   apt_repository:
     repo: "deb http://{{ crio_download_base }}/{{ crio_kubic_debian_repo_name }}/ /"
     state: present
     filename: devel-kubic-libcontainers-stable
   when: crio_kubic_debian_repo_name is defined
 
-- name: Add CRI-O kubic cri-o apt repo [modified_20210818]
+- name: Add CRI-O kubic cri-o apt repo
   apt_repository:
     repo: "deb {{ crio_download_crio }}{{ crio_version }}/{{ crio_kubic_debian_repo_name }}/ /"
     state: present

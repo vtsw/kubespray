@@ -32,9 +32,6 @@ all:
         ansible_become: yes
         ansible_sudo_pass: P@ssw0rd
         metallb_enabled: false
-        cilium_tunnel_mode: disabled
-        cilium_auto_direct_node_routes: true
-        cilium_native_routing_cidr: "10.0.0.0/8"
     etcd:
       hosts:
         node1:
